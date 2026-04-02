@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>organization login</title>
+    <link rel="stylesheet" href='/../static/css/base.css'>
+    <style>
+        .login-wrapper{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 36px;
+            margin-bottom: 6%;
+
+        }
+        .login-container{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            margin: 0 auto;
+            width: 60%;
+            border-radius: 25px;
+            padding: 24px 36px 24px;
+            gap: 24px;
+            height: 450px;
+
+            /*glassmorphism*/
+             border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            background: var(--card);
+
+
+
+        }
+        .login-banner{
+            width: 400px;
+        }
+        .login-banner img{
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 25px;
+        }
+        .login-form{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+            width: 550px;
+        }
+        .login-form h1{
+            color: var(--white);
+            font-family: cutive, serif;
+            text-shadow: var(--secondary) 0 1px 2px;
+            text-align: center;
+            padding: 12px;
+        }
+        .login-form form{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+            padding: 0 36px 24px;
+        }
+        .login-form form label{
+            font-weight: 600;
+            font-size: larger;
+            font-family: Inter, sans-serif;
+	        color: white;
+        }
+        .login-form form input{
+            padding: 12px;
+            border-radius: 25px;
+            border: 1px;
+            box-shadow: var(--white) 0 1px 10px;
+            margin-bottom: 8px;
+        }
+        .login-form form button{
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            background-color: var(--primary);
+            color: var(--white);
+            font-weight: bolder;
+            font-size: larger;
+            cursor: pointer;
+            margin: 12px 0 12px;
+        }
+        .login-form form button:hover{
+            transform: scale(1.05);
+            transition: transform 0.5s;
+            background-color: var(--secondary);
+        }
+
+    </style>
+</head>
+<body>
+
+<header style="position: sticky; top: 0; z-index: 1000;">{% include "includes/header.html" %}</header>
+
+<main>
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-banner">
+                <img src="{{url_for('static',filename='images/organization-banner.png')}}" alt="login banner image" class="login-banner-image">
+            </div>
+            <div class="login-form">
+                <h1>Organization Login</h1>
+                <form method="post">
+                    <label>phone:</label>
+                    <input type="tel" name="phone" placeholder="enter your phone no." maxlength="10" pattern="\d{10}" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" required >
+                    <label>password:</label>
+                    <input type="password" name="password" placeholder="enter your password" required>
+                    <a href=""><label class="forgot-pass" style="color: var(--white); font-size: medium; float: right; text-decoration: underline ">Forgot Your Password?</label></a>
+                    <button type="submit">login</button>
+                    <label class="new-user" style="color: var(--white); font-size: medium">Don't Have An Account?<a href="{{url_for('auth.organization_signup')}}" style="text-decoration: white underline"><label style="font-size: medium; color:white"> Register Now</label></a></label>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</main>
+<footer>
+    {% include "includes/footer.html" %}
+</footer>
+</body>
+</html>

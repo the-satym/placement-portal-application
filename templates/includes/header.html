@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <style>
+        :root{
+            /* CSS HEX */
+            --secondary: #1E3A8Aff;
+            --primary: #2563EBff;
+            --tertiary: rgba(112, 157, 216, 0.7);
+            --background: linear-gradient(135deg, #acd9f4, var(--white));
+            --buttoncolor: #FFD839FF;
+            --white: rgba(255, 255, 255, 0.8);
+            --black: #000000;
+            --search:linear-gradient(to bottom,rgb(227, 213, 255),rgb(255, 231, 231));
+
+            /* CSS HSL */
+            --secondary: hsla(224, 64%, 33%, 1);
+            --primary: hsla(221, 83%, 53%, 1);
+            --tertiary: hsla(214, 57%, 64%, 1);
+	        --bg: #1a1d27;
+	        --text: #f1f5f9;
+            --muted: #64748b;
+	        --card: #0f1117;
+
+
+        }
+        .glass {
+              background: rgba(255, 255, 255, 0.28);
+              backdrop-filter: blur(18px);
+              -webkit-backdrop-filter: blur(18px);
+              border: 1px solid rgba(255, 255, 255, 0.45);
+              border-radius: 20px;
+              box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            }
+
+        .sticky-header{
+            position: sticky;
+            z-index: 1000;
+            top: 0;
+        }
+        .header-wrapper {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+
+            background: var(--primary);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+        }
+        .logo img{
+            height: 50px;
+        }
+        .nav{
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+        }
+        .nav a{
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: larger;
+            font-family: Inter, sans-serif;
+            cursor: pointer;
+
+        }
+        .nav a:hover{
+            color: var(--secondary);
+            text-decoration: underline;
+
+        }
+        .login-signup-btn {
+            display: flex;
+            flex-direction: row;
+            gap: 6px;
+        }
+
+        .login-btn, .signup-btn {
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            transition: color 0.3s ease;
+
+        }
+        .login, .signup {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bolder;
+            min-width: 100px;
+            cursor: pointer;
+
+            background:var(--white);
+            border: 2px solid rgba(255,255,255,0.5);
+            color: black;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+            margin-right: 6px;
+        }
+        .login:hover, .signup:hover{
+            background: rgba(37, 99, 235, 1);
+            border: 2px solid rgba(255,255,255,0.7);
+            color: var(--white);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+        .dropdown-content{
+            display: none;
+            position: absolute;
+            top: 102%;
+            background-color: var(--white);
+            min-width: 100px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .dropdown-content a{
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: black;
+        }
+        .dropdown-content a:hover{
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 8px;
+        }
+        .login-btn:hover .dropdown-content, .signup-btn:hover .dropdown-content, .dashboard-btn:hover .dropdown-content {
+            display: block;
+            border-radius: 8px;
+            box-shadow: black 0 4px 8px;
+
+        }
+        .alert {
+		    position: fixed;
+		    top: 60px;
+		    right: 20px;
+		    padding: 10px 18px;
+		    border-radius: 6px;
+		    font-size: 13px;
+		    font-weight: 500;
+		    z-index: 9999;
+		    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+		}
+
+		.alert-success { background: #d1fae5; color: #065f46; border-left: 4px solid #34d399; }
+		.alert-danger  { background: #fee2e2; color: #991b1b; border-left: 4px solid #f87171; }
+		.alert-warning { background: #fef3c7; color: #92400e; border-left: 4px solid #fbbf24; }
+		.alert-error   { background: #fee2e2; color: #991b1b; border-left: 4px solid #f87171; }
+		.navbar a{
+			text-decoration: none;
+			color: var(--white);
+			font-weight: 600;
+			font-size: larger;
+			font-family: Inter, sans-serif;
+			cursor: pointer;
+			margin-right: 20px;
+
+		}
+		.navbar a:hover{
+			color: var(--secondary);
+			text-decoration: underline;
+		}
+
+    </style>
+<body>
+<div class="sticky-header">
+
+    <div class="header-wrapper">
+        <div class="logo">
+            <a href="{{url_for('others.index')}}">
+                <img src="{{url_for('static', filename='images/header-logo.png')}}" alt="HireSphere" ></a>
+        </div>
+        {%if session.get('user_id')%}
+            <div class="nav">
+
+	            <div class="profile" style="display: flex; align-items: center; color: white; font-weight: 600; font-size: larger; font-family: Inter, sans-serif; gap: 20px;">
+		            {% if session['user_type'] == 'student' %}
+		                Welcome {{user.students.first_name}}...
+		                <a href="{{ url_for('students.student_dashboard',user_id=session['user_id']) }}">
+			            {%if user is defined and user.profile_pic%}
+		                    <img src="https://lh3.googleusercontent.com/d/{{user.profile_pic}}" alt="profile picture" height="40px" width="40px" style="border-radius: 50%;">
+		                {%elif user is defined and not user.profile_pic%}
+		                    <img src="{{url_for('static', filename='images/default-user.png')}}" alt="default profile picture" height="40px" width="40px" style="border-radius: 50%;">
+			            {%endif%}
+		                </a>
+		            {% elif session['user_type'] == 'organization' %}
+		                Welcome {{user.organizations.name}}...
+		                <a href="{{ url_for('organizations.organization_dashboard',user_id=session['user_id']) }}">
+			            {%if user is defined and user.profile_pic%}
+		                    <img src="https://lh3.googleusercontent.com/d/{{user.profile_pic}}" alt="profile picture" height="40px" width="40px" style="border-radius: 50%;">
+		                {%elif user is defined and not user.profile_pic%}
+		                    <img src="{{url_for('static', filename='images/default-user.png')}}" alt="default profile picture" height="40px" width="40px" style="border-radius: 50%;">
+			            {%endif%}
+		                </a>
+		            {%else%}
+		                Welcome Super Admin...
+			            <a href="{{ url_for('admin.admin_dashboard',user_id=session['user_id']) }}">
+			            {%if user is defined and user.profile_pic%}
+		                    <img src="https://lh3.googleusercontent.com/d/{{user.profile_pic}}" alt="profile picture" height="40px" width="40px" style="border-radius: 50%;">
+		                {%elif user is defined and not user.profile_pic%}
+		                    <img src="{{url_for('static', filename='images/default-user.png')}}" alt="default profile picture" height="40px" width="40px" style="border-radius: 50%;">
+			            {%endif%}
+		                </a>
+		            {% endif %}
+                </div>
+        {% else %}
+	        <div class="navbar">
+		        <a href="{{url_for('others.index')}}">Home</a>
+		        <a href="{{url_for('others.explore_drives')}}">Explore Drives</a>
+	            <a href="{{url_for('others.about')}}">About Us</a>
+	            <a href="{{url_for('others.contact')}}">Contact Us</a>
+	        </div>
+		    <div class="login-signup-btn" >
+		        <div class="login-btn">
+		            <button class="login">login </button>
+		            <div class="dropdown-content">
+		                <a href="{{url_for('auth.student_login')}}">Student Login</a>
+		                <a href="{{url_for('auth.organization_login')}}">Organization Login</a>
+		            </div>
+		        </div>
+		        <div class="signup-btn">
+		            <button class="signup">Signup </button>
+		            <div class="dropdown-content">
+		                <a href="{{url_for('auth.student_signup')}}">Student Signup</a>
+		                <a href="{{url_for('auth.organization_signup')}}">Organization Signup</a>
+		            </div>
+		        </div>
+		    </div>
+        {%endif%}
+	    </div>
+    </div>
+</div>
+{% with messages = get_flashed_messages(with_categories=True) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}" id="flash-msg">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<script>
+    setTimeout(() => {
+        const msg = document.getElementById('flash-msg');
+        if (msg) msg.remove();
+    }, 3000);
+</script>
+
+</body>
+</html>

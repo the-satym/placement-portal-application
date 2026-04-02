@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQs — HireSphere</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <style>
+        html { overflow-y: auto; }
+
+        body {
+            background: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(129,140,248,0.05));
+            border-bottom: 1px solid var(--border);
+            padding: 72px 24px 56px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -80px; left: 50%;
+            transform: translateX(-50%);
+            width: 500px; height: 300px;
+            background: radial-gradient(ellipse, rgba(99,102,241,0.2), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(99,102,241,0.12);
+            border: 1px solid rgba(99,102,241,0.3);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ── LAYOUT ── */
+        .page-layout {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 56px 24px 80px;
+        }
+
+        /* ── CATEGORY LABEL ── */
+        .category-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 16px;
+            margin-top: 8px;
+            padding-left: 4px;
+        }
+
+        /* ── FAQ GROUP ── */
+        .faq-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        /* ── FAQ ITEM ── */
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            animation: fadeUp 0.4s ease both;
+            transition: border-color 0.2s;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(99,102,241,0.3);
+        }
+
+        .faq-item.open {
+            border-color: rgba(99,102,241,0.35);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .faq-item:nth-child(2) { animation-delay: 0.05s; }
+        .faq-item:nth-child(3) { animation-delay: 0.10s; }
+        .faq-item:nth-child(4) { animation-delay: 0.15s; }
+        .faq-item:nth-child(5) { animation-delay: 0.20s; }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 22px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .faq-question span {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .faq-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(99,102,241,0.1);
+            border: 1px solid rgba(99,102,241,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--primary);
+            transition: transform 0.25s, background 0.2s;
+            font-style: normal;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            background: rgba(99,102,241,0.2);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 28px;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 400px;
+            padding: 0 28px 24px;
+        }
+
+        .faq-answer p {
+            font-size: 15px;
+            color: #94a3b8;
+            line-height: 1.8;
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+        }
+
+        .faq-answer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .faq-answer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ── HIGHLIGHT BOX ── */
+        .highlight-box {
+            background: rgba(99,102,241,0.07);
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-top: 16px;
+            font-size: 14px;
+            color: #a5b4fc;
+            line-height: 1.7;
+        }
+
+        /* ── CONTACT CARD ── */
+        .contact-card {
+            background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(129,140,248,0.05));
+            border: 1px solid rgba(99,102,241,0.25);
+            border-radius: 16px;
+            padding: 36px 40px;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .contact-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            font-size: 15px;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .contact-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .contact-card a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99,102,241,0.45);
+        }
+
+        @media (max-width: 600px) {
+            .faq-question { padding: 18px 20px; }
+            .faq-answer { padding: 0 20px; }
+            .faq-item.open .faq-answer { padding: 0 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header style="position: sticky; top: 0; z-index: 1000;">{% include 'includes/header.html' %}</header>
+
+<div class="hero">
+    <div class="badge" style="color: white">❓ Help</div>
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about HireSphere — for students and organizations alike.</p>
+</div>
+
+<div class="page-layout">
+
+    <!-- GENERAL -->
+    <div class="category-label">General</div>
+    <div class="faq-group">
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>What is HireSphere?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>HireSphere is a campus placement platform that connects students with organizations posting recruitment drives. Students can browse open drives, apply directly, and track their applications — all in one place.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>Is HireSphere free to use?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, HireSphere is completely free for students. Organizations may have different access tiers depending on their institution agreement.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>Who can use HireSphere?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>HireSphere is designed for two types of users — students looking for placement opportunities, and organizations (companies or recruiters) who want to post recruitment drives and manage applications.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOR STUDENTS -->
+    <div class="category-label">For Students</div>
+    <div class="faq-group">
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>How do I apply for a recruitment drive?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>Go to the <strong>Explore Drives</strong> page, find a drive that matches your profile, and click on it to view the details. If you meet the eligibility criteria, you'll see an Apply button on the drive page.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>What eligibility criteria do drives have?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>Each drive sets its own eligibility requirements — typically a minimum CGPA, allowed branches, and a passing year. These are displayed on the drive listing so you can check before applying.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>Can I edit my profile after registering?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes. Head to your profile settings at any time to update your personal info, academic details, skills, and profile photo. Keeping your profile up to date improves your visibility to recruiters.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>How do I know if a drive is still open?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>Each drive shows a status badge — <strong style="color:#34d399">Open</strong>, <strong style="color:#f87171">Closed</strong>, or <strong style="color:#818cf8">Upcoming</strong>. Drives are automatically marked as closed once their deadline passes.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>Where can I track my applications?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>Your dashboard shows all your submitted applications along with their current status. You'll also receive notifications when an organization updates your application status.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOR ORGANIZATIONS -->
+    <div class="category-label">For Organizations</div>
+    <div class="faq-group">
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>How do I post a new recruitment drive?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>From your organization dashboard, go to <strong>Add New Drive</strong> and fill in the job title, description, eligibility criteria, vacancies, deadline, and status. Once submitted the drive will be visible to eligible students immediately.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>Can I edit or close a drive after posting?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes. Go to your drive listing, click on the drive, and you can update any details including the status. Setting the status to <em>Closed</em> will immediately hide the apply option from students. Drives also close automatically when their deadline passes.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>How do I view and manage applications?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>From your dashboard, go to <strong>All Applications</strong> to see every student who has applied to your drives. You can filter by drive and update each application's status — shortlisted, rejected, or selected.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>What happens when a drive deadline passes?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>Drives are automatically marked as <strong>Closed</strong> once the deadline date is reached. No new applications can be submitted after that point. You can still view and manage existing applications.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PRIVACY & ACCOUNT -->
+    <div class="category-label">Privacy & Account</div>
+    <div class="faq-group">
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>How is my data used?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>Your data is used solely to operate the platform — matching you with drives, managing your applications, and improving the experience. We never sell your data to third parties. Read our full <a href="{{ url_for('others.privacy') }}">Privacy Policy</a> for details.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>How do I delete my account?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>You can request account deletion by contacting us at <a href="mailto:support@hiresphere.com">support@hiresphere.com</a>. We will remove all your personal data within 30 days of your request, as outlined in our Privacy Policy.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggle(this)">
+                <span>I forgot my password. What do I do?</span>
+                <i class="faq-icon">+</i>
+            </button>
+            <div class="faq-answer">
+                <p>On the login page, click <strong>Forgot Password</strong> and enter your registered email. You'll receive a link to reset your password. If you don't see the email, check your spam folder.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CONTACT CARD -->
+    <div class="contact-card">
+        <h2>Still have questions?</h2>
+        <p>Can't find what you're looking for? Our team is happy to help.</p>
+        <a href="mailto:support@hiresphere.com">✉️ &nbsp;support@hiresphere.com</a>
+    </div>
+
+</div>
+
+<footer>{% include 'includes/footer.html' %}</footer>
+
+<script>
+    function toggle(btn) {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        // close all
+        document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+        // open clicked if it wasn't already open
+        if (!isOpen) item.classList.add('open');
+    }
+</script>
+
+</body>
+</html>

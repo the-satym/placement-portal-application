@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <style>
+        html { overflow-y: auto; }
+
+        body {
+            background: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(129,140,248,0.05));
+            border-bottom: 1px solid var(--border);
+            padding: 72px 24px 56px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -80px; left: 50%;
+            transform: translateX(-50%);
+            width: 500px; height: 300px;
+            background: radial-gradient(ellipse, rgba(99,102,241,0.2), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(99,102,241,0.12);
+            border: 1px solid rgba(99,102,241,0.3);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .page-layout {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 56px 24px 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Contact card ── */
+        .contact-card {
+            background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(129,140,248,0.05));
+            border: 1px solid rgba(99,102,241,0.25);
+            border-radius: 16px;
+            padding: 48px 40px;
+            text-align: center;
+            animation: fadeUp 0.4s ease both;
+        }
+
+        .contact-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            font-size: 15px;
+            color: var(--muted);
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+
+        .contact-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 32px;
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .contact-card a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99,102,241,0.45);
+        }
+
+        /* ── FAQ ── */
+        .faq-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 44px;
+            animation: fadeUp 0.4s ease both;
+        }
+
+        .section-number {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .faq-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 24px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+        }
+
+        .faq-item:first-of-type { padding-top: 0; }
+        .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .faq-q {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .faq-a {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 640px) {
+            .faq-section { padding: 28px 22px; }
+            .contact-card { padding: 36px 24px; }
+        }
+    </style>
+</head>
+<body>
+<header style="position: sticky; top: 0; z-index: 1000;">{% include 'includes/header.html' %}</header>
+
+<div class="hero">
+    <div class="badge">💬 Support</div>
+    <h1>Contact Us</h1>
+    <p>Have a question, feedback, or need help? We'd love to hear from you — drop us an email and we'll get back to you promptly.</p>
+</div>
+
+<div class="page-layout">
+
+    <div class="contact-card">
+        <h2>Get in Touch</h2>
+        <p>For any inquiries — whether you're a student, organization, or just curious — reach out to us and we'll respond within 1–2 business days.</p>
+        <a href="mailto:support@hiresphere.com">✉️ &nbsp;support@hiresphere.com</a>
+    </div>
+
+    <div class="faq-section">
+        <div class="section-number">Quick Answers</div>
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+            <div class="faq-q">How do I reset my password?</div>
+            <div class="faq-a">Click "Forgot Password" on the login page and enter your registered email. You'll receive a reset link within a few minutes.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">How do I register my organization on HireSphere?</div>
+            <div class="faq-a">Sign up with the "Organization" role during registration. Once your account is verified by an admin, you can start posting recruitment drives.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Can I edit my application after submitting?</div>
+            <div class="faq-a">Applications cannot be edited once submitted. You can withdraw and reapply if the drive is still open and accepting applications.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">How long does it take to get a response?</div>
+            <div class="faq-a">We typically respond within 1–2 business days. For urgent issues, email us directly at support@hiresphere.com.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">How do I delete my account?</div>
+            <div class="faq-a">You can request account deletion from your profile settings. All your data will be permanently removed within 30 days as per our Privacy Policy.</div>
+        </div>
+    </div>
+
+</div>
+
+<footer>{% include 'includes/footer.html' %}</footer>
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student profile</title>
+	    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+	<style>
+		body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+        }
+		.container{
+			display: flex;
+			flex-direction: row;
+			align-items: flex-start;
+		}
+        .sidebar {
+            width: 240px;
+            background: #0f1117;
+			top: 0;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            padding:  16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.3);
+            overflow:visible;
+	        position: sticky;
+	        height: 100vh;
+
+
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 12px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            margin-bottom: 8px;
+        }
+
+        .sidebar-brand .logo {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #818cf8, #6366f1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .sidebar-brand .brand-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #f1f5f9;
+            letter-spacing: 0.01em;
+        }
+
+        .sidebar-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #4a5568;
+            padding: 12px 12px 6px;
+            margin-top: 8px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #94a3b8;
+            text-decoration: none !important;
+            font-size: 14px;
+            font-weight: 400;
+            transition: background 0.15s, color 0.15s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.06);
+            color: #f1f5f9;
+        }
+
+        .sidebar a.active {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .sidebar a.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            height: 60%;
+            width: 3px;
+            background: #818cf8;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .sidebar-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.75;
+            flex-shrink: 0;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+            margin: 8px 0;
+        }
+
+
+        .sidebar-logout {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #f87171;
+            text-decoration: none !important;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.15s, color 0.15s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            margin-top: 4px;
+        }
+
+        .sidebar-logout:hover {
+            background: rgba(248, 113, 113, 0.1);
+            color: #fca5a5;
+        }
+        :root {
+            --primary: #6366f1;
+            --secondary: #818cf8;
+            --bg: #1a1d27;
+            --surface: #0f1117;
+            --border: rgba(255,255,255,0.06);
+            --text: #f1f5f9;
+            --muted: #64748b;
+            --input-bg: rgba(255,255,255,0.04);
+            --input-border: rgba(255,255,255,0.1);
+        }
+
+
+        .page-wrapper {
+            min-width: 900px;
+            margin: 30px auto;
+
+
+        }
+
+        /* ── PAGE TITLE ── */
+        .page-header {
+            margin-bottom: 32px;
+
+        }
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .page-header p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* ── CARD ── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+	        margin-bottom: 40px;
+        }
+
+
+
+        /* ── DIVIDER ── */
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── SECTION LABEL ── */
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: -12px;
+        }
+
+        /* ── FORM GRID ── */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-grid.full { grid-template-columns: 1fr; }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            padding: 11px 14px;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #334155;
+        }
+
+
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            background: rgba(99,102,241,0.06);
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        }
+
+        .form-group select option { background: var(--card); }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.6;
+        }
+
+        /* ── SKILLS ── */
+        .skills-note {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+
+
+        /* ── ACTIONS ── */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding-top: 4px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-cancel {
+            padding: 11px 24px;
+            border-radius: 10px;
+            border: 1px solid var(--input-border);
+            background: transparent;
+            color: #94a3b8;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-cancel:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+
+        .btn-save {
+            padding: 11px 28px;
+            border-radius: 10px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-save:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99,102,241,0.45);
+        }
+
+
+        }
+	</style>
+
+</head>
+<body>
+
+<header style="position: sticky; top: 0; z-index: 1000">{% include "includes/header.html" %}</header>
+<main>
+    <div class="dashboard-wrapper">
+        <div class="container">
+	        {% if session['user_type'] == 'student' %}
+			<nav class="sidebar">
+				<div class="sidebar-brand">
+					<div class="logo">O</div>
+					<span class="brand-name">Student Panel</span>
+				</div>
+
+				<div class="sidebar-label">Main</div>
+				<a href="{{ url_for('students.student_dashboard', user_id=session['user_id']) }}" >
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+					Dashboard
+				</a>
+
+				<div class="sidebar-label">Manage</div>
+				<a href="{{url_for('students.explore_organizations')}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+					Explore Organizations
+				</a>
+				<a href="{{url_for('others.explore_drives', user_id=session['user_id'])}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+					Explore Drives
+				</a>
+				<a href="{{ url_for('students.your_applications',user_type=session['user_type'],user_id=session['user_id']) }}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+					Your Applications
+				</a>
+
+				<div class="sidebar-divider"></div>
+				<div class="sidebar-label">Content</div>
+				<a href="{{url_for('others.blogs')}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+					Blogs
+				</a>
+
+				<a href="{{url_for('others.privacy')}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+					Privacy Policy
+				</a>
+				<a href="{{url_for('others.terms')}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+					Terms & Conditions
+				</a>
+				<div class="sidebar-spacer"></div>
+				<div class="sidebar-divider"></div>
+				<a href="{{url_for('auth.logout')}}"><button class="sidebar-logout">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="opacity:1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+					Logout
+				</button></a>
+			</nav>
+	        {%elif session['user_type'] == "super-admin" %}
+	        <nav class="sidebar">
+			<div class="sidebar-brand">
+				<div class="logo">A</div>
+				<span class="brand-name">AdminPanel</span>
+			</div>
+
+			<div class="sidebar-label">Main</div>
+			<a href="{{ url_for('admin.admin_dashboard', user_id=session['user_id']) }}" >
+				<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+				Dashboard
+			</a>
+
+			<div class="sidebar-label">Manage</div>
+			<a href="{{url_for('admin.all_organizations', user_id=session['user_id'])}}">
+				<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+				Manage Organizations
+			</a>
+			<a href="{{url_for('admin.all_students', user_id=session['user_id'])}}" class="active">
+				<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+				Manage Students
+			</a>
+			<a href="{{url_for('admin.all_drives', user_id=session['user_id'])}}">
+				<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+				Manage Drives
+			</a>
+			<a href="{{url_for('admin.all_applications', user_id=session['user_id'])}}">
+				<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+				Manage Applications
+			</a>
+
+			<div class="sidebar-divider"></div>
+			<div class="sidebar-label">Content</div>
+			<a href="{{ url_for('admin.add_blog',user_type=session['user_type'],user_id=session['user_id']) }}">
+				<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+				Add New Blogs
+			</a>
+			<a href="{{url_for('admin.all_applications', user_id=session['user_id'])}}">
+				<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+				Manage BLogs
+			</a>
+
+			<div class="sidebar-spacer"></div>
+			<div class="sidebar-divider"></div>
+			<a href="{{url_for('auth.logout')}}"><button class="sidebar-logout">
+				<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="opacity:1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+				Logout
+			</button></a>
+
+			</nav>
+	        {%endif%}
+	        <div class="page-wrapper">
+			    <div class="page-header">
+			        <h1>Edit Profile</h1>
+			        <p>Update your personal and academic information.</p>
+			    </div>
+				{% if session['user_type'] == 'student' %}
+			    <div class="card">
+					<form action="{{ url_for('students.view_or_edit', std_id=std_id) }}" method="POST" enctype="multipart/form-data">
+			        <!-- PHOTO -->
+			        <div class="photo-section" style="display:flex; align-items:center; gap:20px;">
+			            <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,#6366f1,#818cf8); flex-shrink:0; overflow:hidden; border:2px solid rgba(99,102,241,0.3);">
+			                {%if user.profile_pic%}
+			                <img src="https://lh3.googleusercontent.com/d/{{user.profile_pic}}" style="width:100%;height:100%;object-fit:cover;" alt="profile">
+			                {%else%}
+				            <img src="{{ url_for('static', filename='images/default-user.png') }}" style="width:100%;height:100%;object-fit:cover;" alt="default profile">
+			                {%endif%}
+			            </div>
+			            <div class="form-group" style="flex:1;">
+			                <label>Profile Photo (Google Drive File ID)</label>
+			                <input type="text" name="profile_pic" placeholder="e.g. 1A2B3C4D5E6F..." value="https://drive.google.com/file/d/{{user.profile_pic or ''}}">
+			                <span class="skills-note">Paste the file ID from your Google Drive shareable link.</span>
+			            </div>
+			        </div>
+
+			        <hr class="divider">
+			        <div class="form-grid">
+			            <div class="form-group">
+			                <label>First Name</label>
+			                <input type="text" name="first_name" placeholder="e.g. Rahul" value="{{student.first_name or ''}}" required>
+			            </div>
+			            <div class="form-group">
+			                <label>Last Name</label>
+			                <input type="text" name="last_name" placeholder="e.g. Sharma" value="{{student.last_name or ''}}" required>
+			            </div>
+				        <div class="form-group">
+			                <label>Phone</label>
+			                <input type="text" name="phone" placeholder="e.g. 9999999999" value="{{user.phone or ''}}" disabled>
+			            </div>
+				        <div class="form-group">
+			                <label>Email</label>
+			                <input type="text" name="email" placeholder="e.g. johndoe@example.com" value="{{user.email or ''}}" disabled>
+			            </div>
+			            <div class="form-group">
+			                <label>Gender</label>
+			                <select name="gender" required>
+			                    <option value=""  disabled {% if not student.gender %} selected {% endif %}>Select</option>
+			                    <option {% if student.gender =='Male' %} selected {% endif %}>Male</option>
+			                    <option {% if student.gender =='Female' %} selected {% endif %}>Female</option>
+			                    <option {% if student.gender =='Other' %} selected {% endif %}>Other</option>
+			                </select>
+			            </div>
+			            <div class="form-group">
+			                <label>Date of Birth</label>
+			                <input type="date" name="dob" value="{{student.dob}}" required>
+			            </div>
+			        </div>
+
+			        <hr class="divider">
+
+			        <div class="form-grid">
+			            <div class="form-group">
+			                <label>Enrolled Course</label>
+			                <input type="text" name="course" placeholder="e.g. B.Tech CSE" value="{{student.enrolled_course or ''}}" required>
+			            </div>
+			            <div class="form-group">
+			                <label>CGPA</label>
+			                <input type="number" name="cgpa" placeholder="e.g. 8.5" step="0.01" min="0" max="10" value="{{student.cgpa or ''}}" required>
+			            </div>
+			            <div class="form-group">
+			                <label>Qualifying Year</label>
+			                <input type="number" name="qualify_year" placeholder="e.g. 2026" min="2000" max="2040" value="{{student.qualifying_year or ''}}" required>
+			            </div>
+			            <div class="form-group">
+			                <label>Current Status</label>
+			                <select name="status" disabled>
+			                    <option value="" disabled {% if not student.student_status %} selected {% endif %} >Select</option>
+			                    <option value="looking" {% if student.student_status =='looking' %} selected {% endif %}>Looking for Opportunities</option>
+			                    <option value="placed" {% if student.student_status =='placeed' %} selected {% endif %}>Placed</option>
+			                </select>
+			            </div>
+			        </div>
+
+			        <hr class="divider">
+
+			        <div class="form-grid full">
+			            <div class="form-group">
+			                <label>About Me</label>
+			                <textarea name="about_me" placeholder="Write a short bio about yourself..." required> {{student.about_me}}</textarea>
+			            </div>
+			        </div>
+
+			        <hr class="divider">
+
+
+			        <div class="form-grid full">
+			            <div class="form-group">
+			                <label>Skills</label>
+			                <input type="text" name="skills" placeholder="e.g. Python, React, SQL, Machine Learning" value="{{student.skills}}" required>
+			                <span class="skills-note">Separate each skill with a comma.</span>
+			            </div>
+			        </div>
+
+			        <div class="form-actions">
+			            <button class="btn-cancel" type="reset">Cancel</button>
+			            <button class="btn-save" type="submit" formmethod="POST">Save Changes</button>
+			        </div>
+					</form>
+			    </div>
+		        {%elif session['user_type']=='super-admin'%}
+		        <div class="card">
+					<form action="{{ url_for('admin.edit_student_profile', std_id=student.std_id) }}" method="POST" enctype="multipart/form-data">
+			        <!-- PHOTO -->
+			        <div class="photo-section" style="display:flex; align-items:center; gap:20px;">
+			            <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,#6366f1,#818cf8); flex-shrink:0; overflow:hidden; border:2px solid rgba(99,102,241,0.3);">
+			                {%if user.profile_pic%}
+			                <img src="https://lh3.googleusercontent.com/d/{{user.profile_pic}}" style="width:100%;height:100%;object-fit:cover;" alt="profile">
+			                {%else%}
+				            <img src="{{ url_for('static', filename='images/default-user.png') }}" style="width:100%;height:100%;object-fit:cover;" alt="default profile">
+			                {%endif%}
+			            </div>
+			            <div class="form-group" style="flex:1;">
+			                <label>Profile Photo (Google Drive File ID)</label>
+			                <input type="text" name="profile_pic" placeholder="e.g. 1A2B3C4D5E6F..." value="https://drive.google.com/file/d/{{user.profile_pic or ''}}">
+			                <span class="skills-note">Paste the file ID from your Google Drive shareable link.</span>
+			            </div>
+			        </div>
+
+			        <hr class="divider">
+			        <div class="form-grid">
+			            <div class="form-group">
+			                <label>First Name</label>
+			                <input type="text" name="first_name" placeholder="e.g. Rahul" value="{{student.first_name or ''}}" >
+			            </div>
+			            <div class="form-group">
+			                <label>Last Name</label>
+			                <input type="text" name="last_name" placeholder="e.g. Sharma" value="{{student.last_name or ''}}" >
+			            </div>
+				        <div class="form-group">
+			                <label>Phone</label>
+			                <input type="text" name="phone" placeholder="e.g. 9999999999" value="{{user.phone or ''}}" disabled>
+			            </div>
+				        <div class="form-group">
+			                <label>Email</label>
+			                <input type="text" name="email" placeholder="e.g. johndoe@example.com" value="{{user.email or ''}}" disabled>
+			            </div>
+			            <div class="form-group">
+			                <label>Gender</label>
+			                <select name="gender" >
+			                    <option value="" {% if not student.gender %} selected {% endif %}>Select</option>
+			                    <option {% if student.gender =='Male' %} selected {% endif %}>Male</option>
+			                    <option {% if student.gender =='Female' %} selected {% endif %}>Female</option>
+			                    <option {% if student.gender =='Other' %} selected {% endif %}>Other</option>
+			                </select>
+			            </div>
+			            <div class="form-group">
+			                <label>Date of Birth</label>
+			                <input type="date" name="dob" value="{{student.dob}}" required>
+			            </div>
+			        </div>
+
+			        <hr class="divider">
+
+			        <div class="form-grid">
+			            <div class="form-group">
+			                <label>Enrolled Course</label>
+			                <input type="text" name="course" placeholder="e.g. B.Tech CSE" value="{{student.enrolled_course or ''}}" >
+			            </div>
+			            <div class="form-group">
+			                <label>CGPA</label>
+			                <input type="number" name="cgpa" placeholder="e.g. 8.5" step="0.01" min="0" max="10" value="{{student.cgpa or ''}}" >
+			            </div>
+			            <div class="form-group">
+			                <label>Qualifying Year</label>
+			                <input type="number" name="qualify_year" placeholder="e.g. 2026" min="2000" max="2040" value="{{student.qualifying_year or ''}}" >
+			            </div>
+			            <div class="form-group">
+			                <label>Current Status</label>
+			                <select name="status" >
+			                    <option value="" disabled {% if not student.student_status %} selected {% endif %} >Select</option>
+			                    <option value="looking" {% if student.student_status =='looking' %} selected {% endif %}>Looking for Opportunities</option>
+			                    <option value="blacklist" {% if student.student_status =='blacklist' %} selected {% endif %}>Blacklisted</option>
+			                </select>
+			            </div>
+			        </div>
+
+			        <hr class="divider">
+
+			        <div class="form-grid full">
+			            <div class="form-group">
+			                <label>About Me</label>
+			                <textarea name="about_me" placeholder="Write a short bio about yourself..." required> {{student.about_me}}</textarea>
+			            </div>
+			        </div>
+
+			        <hr class="divider">
+
+
+			        <div class="form-grid full">
+			            <div class="form-group">
+			                <label>Skills</label>
+			                <input type="text" name="skills" placeholder="e.g. Python, React, SQL, Machine Learning" value="{{student.skills}}" required>
+			                <span class="skills-note">Separate each skill with a comma.</span>
+			            </div>
+			        </div>
+
+
+
+			        <!-- ACTIONS -->
+			        <div class="form-actions">
+			            <button class="btn-cancel" type="reset">Cancel</button>
+			            <button class="btn-save" type="submit" formmethod="POST">Save Changes</button>
+			        </div>
+					</form>
+			    </div>
+		        {%endif%}
+			</div>
+        </div>
+    </div>
+</main>
+<footer>{%include 'includes/footer.html'%}</footer>
+
+</body>
+</html>

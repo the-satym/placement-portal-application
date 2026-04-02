@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <style>
+        html { overflow-y: auto; }
+		body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+        }
+		.container{
+			display: flex;
+			flex-direction: row;
+			align-items: flex-start;
+		}
+        .sidebar {
+            width: 240px;
+            background: #0f1117;
+			top: 0;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            padding:  16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.3);
+            overflow:visible;
+	        position: sticky;
+	        height: 100vh;
+
+
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 12px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            margin-bottom: 8px;
+        }
+
+        .sidebar-brand .logo {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #818cf8, #6366f1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .sidebar-brand .brand-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #f1f5f9;
+            letter-spacing: 0.01em;
+        }
+
+        .sidebar-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #4a5568;
+            padding: 12px 12px 6px;
+            margin-top: 8px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #94a3b8;
+            text-decoration: none !important;
+            font-size: 14px;
+            font-weight: 400;
+            transition: background 0.15s, color 0.15s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.06);
+            color: #f1f5f9;
+        }
+
+        .sidebar a.active {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .sidebar a.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            height: 60%;
+            width: 3px;
+            background: #818cf8;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .sidebar-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.75;
+            flex-shrink: 0;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+            margin: 8px 0;
+        }
+
+
+        .sidebar-logout {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #f87171;
+            text-decoration: none !important;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.15s, color 0.15s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            margin-top: 4px;
+        }
+
+        .sidebar-logout:hover {
+            background: rgba(248, 113, 113, 0.1);
+            color: #fca5a5;
+        }
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(129,140,248,0.05));
+            border-bottom: 1px solid var(--border);
+            padding: 72px 24px 56px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -80px; left: 50%;
+            transform: translateX(-50%);
+            width: 500px; height: 300px;
+            background: radial-gradient(ellipse, rgba(99,102,241,0.2), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(99,102,241,0.12);
+            border: 1px solid rgba(99,102,241,0.3);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .hero .last-updated {
+            margin-top: 24px;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        /* ── LAYOUT ── */
+        .page-layout {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 56px 24px 80px;
+        }
+
+        /* ── CONTENT ── */
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px 40px;
+            animation: fadeUp 0.4s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-number {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .section p {
+            font-size: 15px;
+            color: #94a3b8;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        .section p:last-child { margin-bottom: 0; }
+
+        .section ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .section ul li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 15px;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        .section ul li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            flex-shrink: 0;
+            margin-top: 8px;
+        }
+
+        .highlight-box {
+            background: rgba(99,102,241,0.07);
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-top: 16px;
+            font-size: 14px;
+            color: #a5b4fc;
+            line-height: 1.7;
+        }
+
+        /* ── CONTACT CARD ── */
+        .contact-card {
+            background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(129,140,248,0.05));
+            border: 1px solid rgba(99,102,241,0.25);
+            border-radius: 16px;
+            padding: 36px 40px;
+            text-align: center;
+        }
+
+        .contact-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            font-size: 15px;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .contact-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .contact-card a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99,102,241,0.45);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .section { padding: 24px 22px; }
+        }
+        .main{
+	        display: flex;
+	        flex-direction: column;
+	        flex: 1;
+        }
+    </style>
+</head>
+<body>
+<header style="position: sticky; top: 0; z-index: 1000;">{% include 'includes/header.html' %}</header>
+<div class="container">
+	{% if session['user_type'] == 'student' %}
+			<nav class="sidebar">
+				<div class="sidebar-brand">
+					<div class="logo">S</div>
+					<span class="brand-name">Student Panel</span>
+				</div>
+
+				<div class="sidebar-label">Main</div>
+				<a href="{{ url_for('students.student_dashboard', user_id=session['user_id']) }}" >
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+					Dashboard
+				</a>
+
+				<div class="sidebar-label">Manage</div>
+				<a href="{{url_for('students.explore_organizations')}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+					Explore Organizations
+				</a>
+				<a href="{{url_for('others.explore_drives', user_id=session['user_id'])}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+					Explore Drives
+				</a>
+				<a href="{{ url_for('students.your_applications',user_type=session['user_type'],user_id=session['user_id']) }}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+					Your Applications
+				</a>
+
+				<div class="sidebar-divider"></div>
+				<div class="sidebar-label">Content</div>
+				<a href="{{url_for('others.blogs', user_id=session['user_id'])}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+					Blogs
+				</a>
+				<a href="{{url_for('others.about')}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+					About Us
+				</a>
+
+				<a href="{{url_for('others.terms')}}" class="active">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+					Terms & Conditions
+				</a><a href="{{url_for('others.privacy')}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+					Privacy Policy
+				</a>
+				<div class="sidebar-spacer"></div>
+				<div class="sidebar-divider"></div>
+				<a href="{{url_for('auth.logout')}}"><button class="sidebar-logout">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="opacity:1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+					Logout
+				</button></a>
+			</nav>
+	{% elif session['user_type'] == 'organization' %}
+			<nav class="sidebar">
+		<div class="sidebar-brand">
+			<div class="logo">O</div>
+			<span class="brand-name">Organization Panel</span>
+		</div>
+
+		<div class="sidebar-label">Main</div>
+		<a href="{{ url_for('organizations.organization_dashboard', user_id=session['user_id']) }}" >
+			<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+			Dashboard
+		</a>
+
+		<div class="sidebar-label">Manage</div>
+		<a href="{{url_for('organizations.manage_drives')}}">
+			<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+			Manage Drives
+		</a>
+		<a href="{{url_for('drive.add_new_drive', user_id=session['user_id'])}}">
+			<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+			Add New Drives
+		</a>
+		<a href="{{url_for('organizations.manage_applications')}}">
+			<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+			Manage Applications
+		</a>
+
+		<div class="sidebar-divider"></div>
+		<div class="sidebar-label">Content</div>
+		<a href="{{url_for('others.blogs')}}">
+			<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+			Blogs
+		</a>
+		<a href="{{url_for('others.terms')}}" class="active">
+			<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+			Terms & Conditions
+		</a>
+		<a href="{{url_for('others.privacy')}}">
+			<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+			Privacy Policy
+		</a>
+		<div class="sidebar-spacer"></div>
+		<div class="sidebar-divider"></div>
+		<a href="{{url_for('auth.logout')}}"><button class="sidebar-logout">
+			<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="opacity:1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+			Logout
+		</button></a>
+	</nav>
+	{%else%}
+	{%endif%}
+<div class="main">
+<div class="hero">
+    <div class="badge">📋 Legal</div>
+    <h1>Terms & Conditions</h1>
+    <p>By using HireSphere, you agree to these terms. Please read them carefully before accessing the platform.</p>
+    <div class="last-updated">Last updated: March 06, 2026</div>
+</div>
+
+<div class="page-layout">
+    <div class="content">
+
+        <div class="section" id="acceptance">
+            <div class="section-number">Section 01</div>
+            <h2>Acceptance of Terms</h2>
+            <p>By accessing or using HireSphere, you confirm that you are at least 16 years of age, have read and understood these Terms and Conditions, and agree to be bound by them.</p>
+            <p>If you are using the platform on behalf of an organization, you represent that you have the authority to bind that organization to these terms.</p>
+            <div class="highlight-box">
+                ⚠️ If you do not agree to these terms, please do not use HireSphere.
+            </div>
+        </div>
+
+        <div class="section" id="accounts">
+            <div class="section-number">Section 02</div>
+            <h2>User Accounts</h2>
+            <p>To access most features of HireSphere, you must register for an account. When creating an account, you agree to:</p>
+            <ul>
+                <li>Provide accurate, current, and complete information during registration.</li>
+                <li>Maintain the security of your password and accept responsibility for all activity under your account.</li>
+                <li>Notify us immediately of any unauthorized use of your account.</li>
+                <li>Not create accounts for others without their explicit consent.</li>
+                <li>Not share your login credentials with any third party.</li>
+            </ul>
+            <p>We reserve the right to suspend or terminate accounts that violate these terms or are found to contain false information.</p>
+        </div>
+
+        <div class="section" id="platform-use">
+            <div class="section-number">Section 03</div>
+            <h2>Acceptable Use</h2>
+            <p>HireSphere is a recruitment platform connecting students with organizations. You agree to use it only for its intended purpose and in compliance with all applicable laws. You must not:</p>
+            <ul>
+                <li>Post false, misleading, or fraudulent job listings or student profiles.</li>
+                <li>Harass, abuse, or harm other users of the platform.</li>
+                <li>Attempt to gain unauthorized access to any part of the platform or its systems.</li>
+                <li>Use automated tools, bots, or scrapers to extract data from the platform.</li>
+                <li>Upload malicious code, viruses, or any content that could damage the platform or its users.</li>
+                <li>Use the platform for any unlawful or unauthorized purpose.</li>
+            </ul>
+        </div>
+
+        <div class="section" id="student-terms">
+            <div class="section-number">Section 04</div>
+            <h2>Student Responsibilities</h2>
+            <p>As a student on HireSphere, you are responsible for the accuracy of your profile and application materials. You agree to:</p>
+            <ul>
+                <li>Provide truthful academic credentials, CGPA, and personal information in your profile.</li>
+                <li>Apply only to drives for which you meet the stated eligibility criteria.</li>
+                <li>Not misrepresent your qualifications, skills, or experience to organizations.</li>
+                <li>Respond to organizations in a timely and professional manner.</li>
+                <li>Accept that organizations have full discretion in their selection decisions.</li>
+            </ul>
+        </div>
+
+        <div class="section" id="org-terms">
+            <div class="section-number">Section 05</div>
+            <h2>Organization Responsibilities</h2>
+            <p>Organizations using HireSphere to post recruitment drives agree to the following:</p>
+            <ul>
+                <li>Post only genuine, legal, and accurately described job opportunities.</li>
+                <li>Not discriminate against applicants on the basis of gender, religion, caste, disability, or any protected characteristic.</li>
+                <li>Handle student application data responsibly and in accordance with applicable privacy laws.</li>
+                <li>Not use student data obtained through HireSphere for any purpose other than recruitment.</li>
+                <li>Promptly update or close drives that are no longer active or accepting applications.</li>
+            </ul>
+            <div class="highlight-box">
+                💡 Organizations found posting misleading or discriminatory listings will have their accounts suspended without notice.
+            </div>
+        </div>
+
+        <div class="section" id="ip">
+            <div class="section-number">Section 06</div>
+            <h2>Intellectual Property</h2>
+            <p>All content on HireSphere — including the logo, design, code, text, and graphics — is the property of HireSphere and is protected by applicable intellectual property laws.</p>
+            <p>You may not copy, reproduce, modify, distribute, or create derivative works from any part of the platform without our prior written consent. User-generated content (such as profiles and drive listings) remains the property of the respective user, but you grant HireSphere a non-exclusive license to display and use it to operate the platform.</p>
+        </div>
+
+        <div class="section" id="termination">
+            <div class="section-number">Section 07</div>
+            <h2>Termination</h2>
+            <p>We reserve the right to suspend or permanently terminate your access to HireSphere at our discretion, without prior notice, if we determine that you have violated these Terms and Conditions or engaged in conduct harmful to the platform or its users.</p>
+            <p>You may also delete your account at any time from your account settings. Upon termination, your data will be handled in accordance with our Privacy Policy.</p>
+        </div>
+
+        <div class="section" id="liability">
+            <div class="section-number">Section 08</div>
+            <h2>Limitation of Liability</h2>
+            <p>HireSphere is provided on an "as is" and "as available" basis. We do not guarantee that the platform will be uninterrupted, error-free, or free of harmful components.</p>
+            <p>To the fullest extent permitted by law, HireSphere shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the platform, including but not limited to loss of data, failed applications, or missed opportunities.</p>
+            <div class="highlight-box">
+                ⚠️ HireSphere acts as a facilitator between students and organizations. We are not responsible for the outcome of any recruitment process conducted through the platform.
+            </div>
+        </div>
+
+        <div class="section" id="changes">
+            <div class="section-number">Section 09</div>
+            <h2>Changes to These Terms</h2>
+            <p>We may update these Terms and Conditions periodically to reflect changes in our services or applicable law. When we do, we will revise the "Last updated" date at the top of this page.</p>
+            <p>Continued use of HireSphere after any changes constitutes your acceptance of the new terms. We recommend reviewing this page periodically to stay informed.</p>
+        </div>
+
+        <!-- CONTACT CARD -->
+        <div class="contact-card" id="contact">
+            <h2>Have Questions About Our Terms?</h2>
+            <p>If you need clarification on anything in these Terms and Conditions, our team is happy to help.</p>
+            <a href="mailto:legal@hiresphere.com">
+                ✉️ &nbsp;legal@hiresphere.com
+            </a>
+        </div>
+
+    </div>
+</div>
+</div>
+
+</div>
+<footer>{% include 'includes/footer.html' %}</footer>
+
+</body>
+</html>

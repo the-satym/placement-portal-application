@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>blog</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+	<style>
+		 body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+        }
+		.container{
+			display: flex;
+			flex-direction: row;
+			align-items: flex-start;
+		}
+        .sidebar {
+            width: 240px;
+            background: #0f1117;
+			top: 0;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            padding:  16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.3);
+            overflow:visible;
+	        position: sticky;
+	        height: 100vh;
+
+
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 12px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            margin-bottom: 8px;
+        }
+
+        .sidebar-brand .logo {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #818cf8, #6366f1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .sidebar-brand .brand-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #f1f5f9;
+            letter-spacing: 0.01em;
+        }
+
+        .sidebar-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #4a5568;
+            padding: 12px 12px 6px;
+            margin-top: 8px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #94a3b8;
+            text-decoration: none !important;
+            font-size: 14px;
+            font-weight: 400;
+            transition: background 0.15s, color 0.15s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.06);
+            color: #f1f5f9;
+        }
+
+        .sidebar a.active {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .sidebar a.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            height: 60%;
+            width: 3px;
+            background: #818cf8;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .sidebar-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.75;
+            flex-shrink: 0;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+            margin: 8px 0;
+        }
+
+
+        .sidebar-logout {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #f87171;
+            text-decoration: none !important;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.15s, color 0.15s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            margin-top: 4px;
+        }
+
+        .sidebar-logout:hover {
+            background: rgba(248, 113, 113, 0.1);
+            color: #fca5a5;
+        }
+        /* ── HEADER ── */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* ── WRAPPER ── */
+        .page {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 56px 24px 100px;
+        }
+
+        /* ── BACK LINK ── */
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--muted);
+            text-decoration: none;
+            margin-bottom: 40px;
+            transition: color 0.15s;
+        }
+        .back:hover { color: var(--text); }
+
+        /* ── META ── */
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .blog-author {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #334155;
+        }
+
+        .blog-date {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* ── TITLE ── */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(26px, 4vw, 38px);
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+            margin-bottom: 32px;
+        }
+
+        /* ── DIVIDER ── */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 36px;
+        }
+
+        /* ── CONTENT ── */
+        .blog-content {
+            font-size: 16px;
+            color: #94a3b8;
+            line-height: 1.9;
+            white-space: pre-wrap;
+        }
+        .main{
+	        display: flex;
+	        flex-direction: column;
+	        flex: 1;
+        }
+	</style>
+</head>
+<body>
+<header style="position: sticky; top: 0;z-index: 1000">{% include 'includes/header.html' %}</header>
+<div class="container">
+			<nav class="sidebar">
+				<div class="sidebar-brand">
+					<div class="logo">S</div>
+					<span class="brand-name">Student Panel</span>
+				</div>
+
+				<div class="sidebar-label">Main</div>
+				<a href="{{ url_for('students.student_dashboard', user_id=session['user_id']) }}" >
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+					Dashboard
+				</a>
+
+				<div class="sidebar-label">Manage</div>
+				<a href="{{url_for('students.explore_organizations')}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+					Explore Organizations
+				</a>
+				<a href="{{url_for('others.explore_drives', user_id=session['user_id'])}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+					Explore Drives
+				</a>
+				<a href="{{ url_for('students.your_applications',user_type=session['user_type'],user_id=session['user_id']) }}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+					Your Applications
+				</a>
+
+				<div class="sidebar-divider"></div>
+				<div class="sidebar-label">Content</div>
+				<a href="{{url_for('others.blogs', user_id=session['user_id'])}}" class="active">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+					Blogs
+				</a>
+				<a href="{{url_for('others.about')}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+					About Us
+				</a>
+
+				<a href="{{url_for('others.terms')}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+					Terms & Conditions
+				</a><a href="{{url_for('others.privacy')}}">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+					Privacy Policy
+				</a>
+				<div class="sidebar-spacer"></div>
+				<div class="sidebar-divider"></div>
+				<a href="{{url_for('auth.logout')}}"><button class="sidebar-logout">
+					<svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="opacity:1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+					Logout
+				</button></a>
+
+			</nav>
+
+<div class="main">
+
+
+<div class="page">
+
+    <a class="back" href="{{ url_for('others.blogs') }}">← Back to Blogs</a>
+
+    <div class="blog-meta">
+        <span class="blog-author">Admin</span>
+        <div class="dot"></div>
+        <span class="blog-date">{{ blog.created_at }}</span>
+    </div>
+
+    <h1>{{ blog.title }}</h1>
+
+    <div class="divider"></div>
+
+    <div class="blog-content">{{ blog.content }}</div>
+
+</div>
+
+</div>
+</div>
+<footer>{%include 'includes/footer.html'%}</footer>
+</body>
+</html>

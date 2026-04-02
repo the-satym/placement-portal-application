@@ -1,0 +1,25 @@
+body{
+    background: var(--bg); !important;
+    margin: 0;
+    padding: 0;
+}
+*{
+    box-sizing: border-box;
+}
+:root{
+    /* CSS HEX */
+    --secondary: #1E3A8Aff;
+    --primary: #2563EBff;
+    --tertiary: #709DD8ff;
+    --background:var(--white);
+
+    --white: rgba(255, 255, 255, 0.8);
+    --black: #000000;
+
+    /* CSS HSL */
+    --secondary: hsla(224, 64%, 33%, 1);
+    --primary: hsla(221, 83%, 53%, 1);
+    --tertiary: hsla(214, 57%, 64%, 1);
+
+
+}

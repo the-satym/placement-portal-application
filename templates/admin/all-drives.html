@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Drives</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <style>
+        .container {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            width: 240px;
+            background: #0f1117;
+            top: 0;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.3);
+            overflow-y: auto;
+            position: sticky;
+            height: 100vh;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 12px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            margin-bottom: 8px;
+        }
+
+        .sidebar-brand .logo {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #818cf8, #6366f1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .sidebar-brand .brand-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #f1f5f9;
+            letter-spacing: 0.01em;
+        }
+
+        .sidebar-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #4a5568;
+            padding: 12px 12px 6px;
+            margin-top: 8px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #94a3b8;
+            text-decoration: none !important;
+            font-size: 14px;
+            font-weight: 400;
+            transition: background 0.15s, color 0.15s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.06);
+            color: #f1f5f9;
+        }
+
+        .sidebar a.active {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .sidebar a.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            height: 60%;
+            width: 3px;
+            background: #818cf8;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .sidebar-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.75;
+            flex-shrink: 0;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+            margin: 8px 0;
+        }
+
+        .sidebar-spacer { flex: 1; }
+
+        .sidebar-logout {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #f87171;
+            text-decoration: none !important;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.15s, color 0.15s;
+            cursor: pointer;
+        }
+
+        .sidebar-logout:hover {
+            background: rgba(248, 113, 113, 0.1);
+            color: #fca5a5;
+        }
+
+        /* ── Page ── */
+        .page-wrapper {
+            flex: 1;
+            padding: 48px 48px 100px;
+            min-height: 100vh;
+        }
+
+        .page-header { margin-bottom: 24px; }
+        .page-header h1 { font-size: 22px; font-weight: 600; color: var(--text); }
+        .page-header p { font-size: 13px; color: var(--muted); margin-top: 5px; }
+
+        /* ── Search bar ── */
+        .search-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            max-width: 720px;
+        }
+
+        .search-input {
+            flex: 1;
+            background: var(--input-bg, #12141c);
+            border: 1px solid var(--input-border, rgba(255,255,255,0.08));
+            border-radius: 10px;
+            padding: 11px 16px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input::placeholder { color: #334155; }
+
+        .search-input:focus {
+            border-color: var(--primary, #6366f1);
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        }
+
+        .btn-search {
+            padding: 11px 22px;
+            border-radius: 10px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            box-shadow: 0 4px 14px rgba(99,102,241,0.3);
+        }
+
+        .btn-search:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+        }
+
+        /* ── Student list ── */
+        .student-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 720px;
+        }
+
+        .student-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .student-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(99, 102, 241, 0.12);
+            color: #818cf8;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .student-body { flex: 1; min-width: 0; }
+
+        .student-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .student-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag { font-size: 12px; color: var(--muted); }
+
+        .meta-dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--muted);
+            opacity: 0.4;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-view {
+            padding: 7px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .btn-view:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-delete {
+            padding: 7px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(248, 113, 113, 0.25);
+            background: rgba(248, 113, 113, 0.08);
+            color: #f87171;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .btn-delete:hover {
+            background: rgba(248, 113, 113, 0.18);
+            border-color: rgba(248, 113, 113, 0.5);
+        }
+
+        /* ── Empty state ── */
+        .empty {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--muted);
+        }
+        .empty-icon { font-size: 40px; margin-bottom: 12px; }
+        .empty h3 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+        .empty p { font-size: 13px; }
+        .page-wrapper{
+	        flex: 1;
+	        margin: 24px auto;
+	        max-width: 60%;
+        }
+        .student-list{
+	        background-color: var(--card);
+	        border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+<header style="position: sticky; top: 0; z-index: 1000">{% include "includes/header.html" %}</header>
+<div class="container">
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <div class="logo">A</div>
+            <span class="brand-name">AdminPanel</span>
+        </div>
+
+        <div class="sidebar-label">Main</div>
+        <a href="{{ url_for('admin.admin_dashboard', user_id=session['user_id']) }}">
+            <svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Dashboard
+        </a>
+
+        <div class="sidebar-label">Manage</div>
+        <a href="{{ url_for('admin.all_organizations', user_id=session['user_id']) }}">
+            <svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            Manage Organizations
+        </a>
+        <a href="{{ url_for('admin.all_students', user_id=session['user_id']) }}">
+            <svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            Manage Students
+        </a>
+        <a href="{{ url_for('admin.all_drives', user_id=session['user_id']) }}" class="active">
+            <svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Manage All Drives
+        </a>
+        <a href="{{ url_for('admin.all_applications', user_id=session['user_id']) }}">
+            <svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Manage Applications
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-label">Content</div>
+        <a href="{{ url_for('admin.add_blog', user_type=session['user_type'], user_id=session['user_id']) }}">
+            <svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+            Add New Blogs
+        </a>
+
+        <a href="#">
+            <svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+	        Manage Blogs
+        </a>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-divider"></div>
+        <a href="{{ url_for('auth.logout') }}" class="sidebar-logout">
+            <svg class="sidebar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="opacity:1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            Logout
+        </a>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <h1>Manage Drives</h1>
+            <p>Browse and manage registered drives.</p>
+        </div>
+
+        <!-- Search bar -->
+        <form method="GET" action="">
+            <div class="search-row">
+                <input class="search-input" type="text" name="query" placeholder="Search by name, email or phone..." value="{{ request.args.get('q', '') }}">
+                <button class="btn-search" type="submit">Search</button>
+            </div>
+        </form>
+
+        {% if drives %}
+        <div class="student-list">
+            {% for s in drives %}
+            <div class="student-card">
+                <div class="student-num">{{ loop.index }}</div>
+                <div class="student-body">
+                    <div class="student-name">{{ s.title }} run by {{s.organization.name}}
+	                    {% if s.drive_status in ['verify','reject'] %}
+				        {% if s.drive_status == 'verify' %}
+				            <span style="
+				                padding: 4px 16px;
+				                border-radius: 999px;
+				                background: rgba(52,211,153,0.1);
+				                color: #34d399;
+				                border: 1px solid rgba(52,211,153,0.2);
+				                font-size: 13px;
+				                font-weight: 600;
+				                margin-left: 10px;
+				            ">✓ verified</span>
+				        {% elif s.drive_status == 'reject' %}
+				            <span style="
+				                padding: 6px 16px;
+				                border-radius: 999px;
+				                background: rgba(248,113,113,0.1);
+				                color: #f87171;
+				                border: 1px solid rgba(248,113,113,0.2);
+				                font-size: 13px;
+				                font-weight: 600;
+				                margin-left: 10px;
+				            "> Rejected</span>
+	                    {%endif%}
+	                    {% endif %}
+                    </div>
+                    <div class="student-meta">
+                        <span class="meta-tag">📍Deadline: {{ s.drive_deadline}}</span>
+                        <div class="meta-dot"></div>
+                        <span class="meta-tag">✉️ Vacancy: {{ s.vacancy }}</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a class="btn-view" href="{{ url_for('admin.edit_drive', drive_id=s.drive_id) }}">View / Edit</a>
+	                <form method="post" action="{{url_for('admin.delete_drive', drive_id=s.drive_id)}}"><button class="btn-delete">Delete</button></form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty">
+            <div class="empty-icon">📭</div>
+            <h3>No drive found</h3>
+            <p>Try a different search term or check back later.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

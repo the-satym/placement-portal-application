@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>organization-signup</title>
+	    <link rel="stylesheet" href='/../static/css/base.css'>
+
+    <style>
+        .signup-wrapper{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 36px;
+            margin-bottom: 48px;
+
+        }
+        .signup-container{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            margin: 0 auto;
+            width: 60%;
+            border-radius: 12px;
+            padding: 24px 36px 24px;
+            gap: 24px;
+            height: 650px;
+
+             border: 1px solid rgba(255, 255, 255, 0.45);
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            background: var(--card);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+        }
+        .signup-banner{
+            width: 400px;
+        }
+        .signup-banner img{
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 25px;
+        }
+        .signup-form{
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 18px;
+            width: 650px;
+            height: 100%;
+        }
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 6px;
+        }
+
+        .signup-form h1{
+            color: var(--white);
+            font-family: cutive, serif;
+            text-shadow: var(--secondary) 0 1px 2px;
+            text-align: center;
+
+        }
+        .signup-form form{
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .signup-form form label{
+            color: var(--white);
+            font-weight: 600;
+            font-size: larger;
+            font-family: Inter, sans-serif;
+        }
+        .signup-form form input{
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px;
+            box-shadow: var(--white) 0 1px 2px;
+        }
+        .signup-form form select{
+            padding: 12px;
+            border-radius: 25px;
+            border: 1px;
+            box-shadow: var(--white) 0 1px 10px;
+        }
+        .signup-form form select option{
+            padding: 12px;
+            border-radius: 25px;
+            border: 1px;
+            box-shadow: var(--white) 0 1px 10px;
+        }
+        .signup-form form button{
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            background-color: var(--primary);
+            color: var(--white);
+            font-weight: bolder;
+            font-size: larger;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+        .signup-form form button:hover{
+            transform: scale(1.05);
+            transition: transform 0.5s;
+            background-color: var(--secondary);
+        }
+
+    </style>
+</head>
+<body>
+
+<header style="position: sticky; top: 0; z-index: 1000;">{% include "includes/header.html" %}</header>
+<main>
+    <div class="signup-wrapper">
+        <div class="signup-container">
+            <div class="signup-form">
+                <h1>Organization Signup</h1>
+                <form method="POST" action="">
+                    <label for="name">Organization Name:</label>
+                    <input type="text" id="name" name="name" placeholder="google" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email"  placeholder="careers@google.com" required>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                        <label>Tel:</label>
+                            <input type="tel" name="phone" placeholder="(+91) 99999 99999" maxlength="10" pattern="\d{10}" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" required >
+                        </div>
+                        <div class="form-group">
+                        <label>Hiring Status</label>
+                        <select id="hiring_status" name="hiring_status">
+                            <option value="actively hiring">actively hiring</option>
+                            <option value="not hiring now">not hiring now </option>
+                            <option value="hiring starts soon">hiring starts soon</option>
+                        </select>
+                        </div>
+                    </div>
+
+                    <label for="website">Website:</label>
+                    <input type="url" id="website" name="website" placeholder="https://www.google.com" required>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Password:</label>
+                            <input type="password" id="password" name="password" placeholder="********" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password:</label>
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="********" required>
+                        </div>
+                    </div>
+                    <button type="submit">Submit</button>
+                    <label style="font-size: 14px">Already Have An Account? <a href="{{url_for('auth.student_login')}}" style="color: var(--primary)"> Login</a></label>
+
+                </form>
+            </div>
+            <div class="signup-banner">
+                <img src="{{url_for('static',filename='images/org-signup.png')}}" alt="signup banner">
+            </div>
+        </div>
+    </div>
+</main>
+
+
+
+
+
+
+
+
+<footer>{%include 'includes/footer.html'%}</footer>
+</body>
+</html>
